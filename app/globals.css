@@ -1,0 +1,104 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  * {
+    box-sizing: border-box;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    margin: 0;
+    background: #ffffff;
+    color: #17332e;
+    font-size: 16px;
+    line-height: 1.65;
+  }
+
+  a {
+    color: inherit;
+    text-decoration: none;
+  }
+
+  img {
+    display: block;
+  }
+}
+
+@layer components {
+  .section-inner {
+    @apply mx-auto max-w-site px-6 py-24;
+  }
+
+  .section-head {
+    @apply mb-12 max-w-[680px];
+  }
+
+  .section-head h2 {
+    @apply m-0 text-[clamp(30px,4vw,46px)] font-black leading-[1.1] tracking-normal text-text;
+  }
+
+  .section-head p {
+    @apply mt-4 text-lg leading-8 text-muted;
+  }
+
+  .btn {
+    @apply inline-flex min-h-[46px] cursor-pointer items-center justify-center gap-2 rounded-lg border-0 px-[22px] text-[15px] font-bold transition duration-200 ease-out;
+  }
+
+  .btn:hover {
+    @apply -translate-y-0.5;
+  }
+
+  .btn-primary {
+    @apply bg-coral text-white shadow-coral hover:bg-coral-dark;
+  }
+
+  .btn-secondary {
+    @apply border border-line bg-white text-teal-dark shadow-soft;
+  }
+
+  .media-fill {
+    @apply h-full w-full object-cover;
+  }
+
+  .reveal {
+    @apply translate-y-8 opacity-0 transition duration-700 ease-out;
+  }
+
+  .reveal.visible {
+    @apply translate-y-0 opacity-100;
+  }
+}
+
+@media (max-width: 980px) {
+  .section-inner {
+    @apply py-20;
+  }
+}
+
+@media (max-width: 640px) {
+  .section-inner {
+    @apply px-5 py-16;
+  }
+
+  .section-head h2 {
+    @apply text-[32px];
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .reveal {
+    transform: none;
+    opacity: 1;
+    transition: none;
+  }
+}

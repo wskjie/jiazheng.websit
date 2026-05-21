@@ -1,0 +1,1497 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>悦净到家 - 安心家政服务</title>
+  <meta name="description" content="悦净到家提供家庭保洁、家电清洗、月嫂育儿、老人陪护等专业家政服务。">
+  <style>
+    :root {
+      --bg: #ffffff;
+      --soft: #f4fbf8;
+      --soft-2: #eef7f4;
+      --text: #17332e;
+      --muted: #657c76;
+      --line: #dcebe7;
+      --teal: #0a8f7a;
+      --teal-dark: #087061;
+      --mint: #dff5ee;
+      --coral: #ff6f61;
+      --coral-dark: #e75649;
+      --yellow: #ffd166;
+      --shadow: 0 18px 45px rgba(13, 94, 80, 0.13);
+      --radius: 8px;
+      --max: 1180px;
+      font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", Arial, sans-serif;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      color: var(--text);
+      background: var(--bg);
+      font-size: 16px;
+      line-height: 1.65;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(255, 255, 255, 0.92);
+      border-bottom: 1px solid rgba(220, 235, 231, 0.9);
+      backdrop-filter: blur(14px);
+    }
+
+    .nav {
+      max-width: var(--max);
+      min-height: 74px;
+      margin: 0 auto;
+      padding: 0 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 28px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-weight: 800;
+      font-size: 21px;
+      letter-spacing: 0;
+      white-space: nowrap;
+    }
+
+    .brand-mark {
+      width: 38px;
+      height: 38px;
+      border-radius: 8px;
+      background: linear-gradient(135deg, var(--teal), #36c09d);
+      display: grid;
+      place-items: center;
+      box-shadow: 0 10px 24px rgba(10, 143, 122, 0.22);
+    }
+
+    .brand-mark svg,
+    .icon svg {
+      width: 22px;
+      height: 22px;
+      display: block;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 28px;
+      color: #36534d;
+      font-size: 15px;
+      white-space: nowrap;
+    }
+
+    .nav-links a {
+      transition: color 0.2s ease;
+    }
+
+    .nav-links a:hover {
+      color: var(--teal);
+    }
+
+    .btn {
+      border: 0;
+      border-radius: 8px;
+      min-height: 46px;
+      padding: 0 22px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      font: inherit;
+      font-size: 15px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+    }
+
+    .btn:hover {
+      transform: translateY(-2px);
+    }
+
+    .btn-primary {
+      color: #fff;
+      background: var(--coral);
+      box-shadow: 0 14px 28px rgba(255, 111, 97, 0.25);
+    }
+
+    .btn-primary:hover {
+      background: var(--coral-dark);
+    }
+
+    .btn-secondary {
+      color: var(--teal-dark);
+      background: #fff;
+      border: 1px solid var(--line);
+      box-shadow: 0 10px 24px rgba(15, 97, 83, 0.08);
+    }
+
+    .btn-nav {
+      min-height: 42px;
+      padding: 0 18px;
+      color: #fff;
+      background: var(--teal);
+      box-shadow: 0 12px 24px rgba(10, 143, 122, 0.2);
+      white-space: nowrap;
+    }
+
+    .hero {
+      position: relative;
+      overflow: hidden;
+      background:
+        linear-gradient(90deg, #fff 0%, #fff 52%, var(--soft) 52%, var(--soft) 100%);
+    }
+
+    .hero::after {
+      content: "";
+      position: absolute;
+      right: 0;
+      bottom: -1px;
+      width: 100%;
+      height: 92px;
+      background: linear-gradient(180deg, rgba(255,255,255,0), #fff);
+      pointer-events: none;
+    }
+
+    .hero-inner {
+      max-width: var(--max);
+      min-height: calc(100vh - 74px);
+      margin: 0 auto;
+      padding: 74px 24px 58px;
+      display: grid;
+      grid-template-columns: minmax(0, 0.94fr) minmax(420px, 1.06fr);
+      gap: 58px;
+      align-items: center;
+      position: relative;
+      z-index: 1;
+    }
+
+    .hero h1 {
+      margin: 0;
+      max-width: 570px;
+      font-size: clamp(40px, 5vw, 68px);
+      line-height: 1.06;
+      font-weight: 900;
+      letter-spacing: 0;
+    }
+
+    .hero p {
+      margin: 24px 0 0;
+      max-width: 530px;
+      color: var(--muted);
+      font-size: 19px;
+      line-height: 1.8;
+    }
+
+    .hero-actions {
+      margin-top: 36px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+    }
+
+    .hero-proof {
+      margin-top: 42px;
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 20px;
+      max-width: 550px;
+    }
+
+    .proof strong {
+      display: block;
+      color: var(--teal-dark);
+      font-size: 28px;
+      line-height: 1.1;
+    }
+
+    .proof span {
+      display: block;
+      margin-top: 6px;
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .hero-media {
+      position: relative;
+      min-height: 570px;
+      display: grid;
+      align-items: center;
+    }
+
+    .photo-main {
+      height: 520px;
+      border-radius: 8px;
+      overflow: hidden;
+      box-shadow: var(--shadow);
+      background: var(--mint);
+    }
+
+    .service-note {
+      position: absolute;
+      left: -34px;
+      bottom: 58px;
+      width: 240px;
+      padding: 18px;
+      border-radius: 8px;
+      background: #fff;
+      border: 1px solid var(--line);
+      box-shadow: var(--shadow);
+    }
+
+    .service-note strong {
+      display: block;
+      font-size: 17px;
+    }
+
+    .service-note span {
+      display: block;
+      margin-top: 6px;
+      color: var(--muted);
+      font-size: 14px;
+      line-height: 1.5;
+    }
+
+    .mini-status {
+      position: absolute;
+      right: 24px;
+      top: 30px;
+      width: 188px;
+      padding: 14px;
+      border-radius: 8px;
+      background: var(--teal);
+      color: #fff;
+      box-shadow: 0 18px 36px rgba(10, 143, 122, 0.25);
+      font-size: 14px;
+    }
+
+    .mini-status strong {
+      display: block;
+      font-size: 24px;
+      line-height: 1.1;
+    }
+
+    section {
+      padding: 92px 24px;
+    }
+
+    .section-inner {
+      max-width: var(--max);
+      margin: 0 auto;
+    }
+
+    .section-head {
+      display: flex;
+      align-items: end;
+      justify-content: space-between;
+      gap: 28px;
+      margin-bottom: 36px;
+    }
+
+    .section-head h2 {
+      margin: 0;
+      max-width: 620px;
+      font-size: clamp(30px, 3vw, 44px);
+      line-height: 1.18;
+      letter-spacing: 0;
+    }
+
+    .section-head p {
+      margin: 0;
+      max-width: 420px;
+      color: var(--muted);
+      font-size: 16px;
+    }
+
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 18px;
+    }
+
+    .service-card {
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      overflow: hidden;
+      background: #fff;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .service-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 18px 38px rgba(20, 72, 64, 0.11);
+    }
+
+    .service-img {
+      aspect-ratio: 4 / 3;
+      background: var(--soft-2);
+    }
+
+    .service-body {
+      padding: 20px;
+    }
+
+    .service-body h3 {
+      margin: 0 0 8px;
+      font-size: 20px;
+      line-height: 1.25;
+    }
+
+    .service-body p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .process {
+      background: var(--soft);
+    }
+
+    .process-layout {
+      display: grid;
+      grid-template-columns: minmax(280px, 0.88fr) minmax(0, 1.12fr);
+      gap: 42px;
+      align-items: stretch;
+    }
+
+    .process-photo {
+      min-height: 520px;
+      border-radius: 8px;
+      overflow: hidden;
+      box-shadow: var(--shadow);
+    }
+
+    .steps {
+      display: grid;
+      gap: 14px;
+      align-content: center;
+    }
+
+    .step {
+      display: grid;
+      grid-template-columns: 58px 1fr;
+      gap: 18px;
+      align-items: start;
+      padding: 22px;
+      border-radius: 8px;
+      background: #fff;
+      border: 1px solid var(--line);
+    }
+
+    .step-num {
+      width: 48px;
+      height: 48px;
+      border-radius: 8px;
+      display: grid;
+      place-items: center;
+      color: var(--teal-dark);
+      background: var(--mint);
+      font-weight: 900;
+      font-size: 18px;
+    }
+
+    .step h3 {
+      margin: 0 0 6px;
+      font-size: 19px;
+    }
+
+    .step p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 15px;
+    }
+
+    .guarantee-band {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: 1px;
+      background: var(--line);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      overflow: hidden;
+    }
+
+    .guarantee {
+      background: #fff;
+      padding: 30px;
+    }
+
+    .icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 8px;
+      display: grid;
+      place-items: center;
+      color: var(--teal);
+      background: var(--soft);
+      margin-bottom: 18px;
+    }
+
+    .guarantee h3,
+    .review h3,
+    .plan h3 {
+      margin: 0 0 10px;
+      font-size: 21px;
+      line-height: 1.25;
+    }
+
+    .guarantee p,
+    .review p,
+    .plan p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 15px;
+    }
+
+    .reviews {
+      background: linear-gradient(180deg, #fff 0%, var(--soft) 100%);
+    }
+
+    .review-layout {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 30px;
+    }
+
+    .review-stack {
+      display: grid;
+      gap: 18px;
+      min-width: 0;
+    }
+
+    .review-carousel {
+      position: relative;
+      display: grid;
+      gap: 18px;
+      min-width: 0;
+    }
+
+    .review-viewport {
+      overflow: hidden;
+      padding: 2px 2px 8px;
+      touch-action: pan-y;
+    }
+
+    .review-track {
+      --review-gap: 16px;
+      display: flex;
+      gap: var(--review-gap);
+      will-change: transform;
+      transition: transform 0.62s cubic-bezier(0.22, 1, 0.36, 1);
+      cursor: grab;
+    }
+
+    .review-track:active {
+      cursor: grabbing;
+    }
+
+    .review {
+      flex: 0 0 calc((100% - 32px) / 3);
+      padding: 24px;
+      border-radius: 8px;
+      background: #fff;
+      border: 1px solid var(--line);
+      box-shadow: 0 10px 24px rgba(20, 72, 64, 0.07);
+      min-height: 178px;
+      transform: scale(0.965);
+      opacity: 0.72;
+      transition: transform 0.62s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.62s ease, box-shadow 0.62s ease;
+    }
+
+    .review.is-active {
+      transform: scale(1);
+      opacity: 1;
+      box-shadow: 0 18px 38px rgba(20, 72, 64, 0.12);
+    }
+
+    .review-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 12px;
+    }
+
+    .stars {
+      color: #f6a800;
+      font-size: 22px;
+      letter-spacing: 2px;
+      line-height: 1;
+      white-space: nowrap;
+    }
+
+    .review-controls {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 18px;
+    }
+
+    .review-arrows {
+      position: absolute;
+      inset: 0 -18px auto;
+      top: 96px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      pointer-events: none;
+    }
+
+    .review-arrow {
+      width: 48px;
+      height: 48px;
+      border: 1px solid var(--line);
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      color: var(--teal-dark);
+      background: #fff;
+      cursor: pointer;
+      box-shadow: 0 16px 34px rgba(20, 72, 64, 0.16);
+      pointer-events: auto;
+      transition: transform 0.2s ease, border 0.2s ease, opacity 0.2s ease, color 0.2s ease;
+    }
+
+    .review-arrow:hover {
+      transform: scale(1.06);
+      border-color: rgba(10, 143, 122, 0.42);
+    }
+
+    .review-arrow:focus-visible {
+      outline: 3px solid rgba(10, 143, 122, 0.18);
+      outline-offset: 3px;
+    }
+
+    .review-arrow:disabled {
+      opacity: 0.35;
+      cursor: not-allowed;
+      transform: none;
+      box-shadow: none;
+    }
+
+    .review-arrow svg {
+      width: 18px;
+      height: 18px;
+    }
+
+    .review-dots {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .review-dot {
+      width: 8px;
+      height: 8px;
+      border: 0;
+      border-radius: 999px;
+      padding: 0;
+      background: #b8d8d0;
+      cursor: pointer;
+      transition: width 0.2s ease, background 0.2s ease;
+    }
+
+    .review-dot.active {
+      width: 26px;
+      background: var(--teal);
+    }
+
+    .review-photo {
+      min-height: 420px;
+      border-radius: 8px;
+      overflow: hidden;
+      box-shadow: var(--shadow);
+    }
+
+    .plans {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 18px;
+    }
+
+    .plan {
+      position: relative;
+      padding: 28px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: #fff;
+    }
+
+    .plan.featured {
+      border-color: rgba(10, 143, 122, 0.5);
+      box-shadow: var(--shadow);
+    }
+
+    .price {
+      margin: 22px 0;
+      color: var(--teal-dark);
+      font-size: 42px;
+      line-height: 1;
+      font-weight: 900;
+    }
+
+    .price small {
+      color: var(--muted);
+      font-size: 15px;
+      font-weight: 500;
+    }
+
+    .plan ul {
+      margin: 0 0 26px;
+      padding: 0;
+      list-style: none;
+      display: grid;
+      gap: 10px;
+      color: #34514b;
+      font-size: 15px;
+    }
+
+    .plan li {
+      display: flex;
+      gap: 9px;
+      align-items: flex-start;
+    }
+
+    .plan li::before {
+      content: "";
+      width: 7px;
+      height: 7px;
+      margin-top: 9px;
+      border-radius: 50%;
+      background: var(--teal);
+      flex: 0 0 auto;
+    }
+
+    .contact {
+      padding-bottom: 0;
+      background: var(--text);
+      color: #fff;
+    }
+
+    .contact-inner {
+      max-width: var(--max);
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 0.9fr 1.1fr;
+      gap: 44px;
+      align-items: start;
+    }
+
+    .contact h2 {
+      margin: 0;
+      font-size: clamp(32px, 3.6vw, 52px);
+      line-height: 1.15;
+    }
+
+    .contact p {
+      margin: 20px 0 0;
+      color: rgba(255, 255, 255, 0.72);
+      max-width: 430px;
+    }
+
+    .contact-list {
+      margin-top: 34px;
+      display: grid;
+      gap: 14px;
+      color: rgba(255, 255, 255, 0.86);
+    }
+
+    .contact-list span {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .booking-form {
+      padding: 30px;
+      background: #fff;
+      color: var(--text);
+      border-radius: 8px;
+      box-shadow: 0 24px 50px rgba(0, 0, 0, 0.2);
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+    }
+
+    label {
+      display: grid;
+      gap: 8px;
+      color: #34514b;
+      font-size: 14px;
+      font-weight: 700;
+    }
+
+    input,
+    select,
+    textarea {
+      width: 100%;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      min-height: 46px;
+      padding: 11px 13px;
+      color: var(--text);
+      background: #fff;
+      font: inherit;
+      font-size: 15px;
+      outline: none;
+      transition: border 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    textarea {
+      min-height: 104px;
+      resize: vertical;
+      grid-column: 1 / -1;
+    }
+
+    input:focus,
+    select:focus,
+    textarea:focus {
+      border-color: var(--teal);
+      box-shadow: 0 0 0 3px rgba(10, 143, 122, 0.12);
+    }
+
+    .form-full {
+      grid-column: 1 / -1;
+    }
+
+    .form-note {
+      margin: 14px 0 0;
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .footer {
+      max-width: var(--max);
+      margin: 74px auto 0;
+      padding: 26px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+      color: rgba(255, 255, 255, 0.66);
+      border-top: 1px solid rgba(255, 255, 255, 0.12);
+      font-size: 14px;
+    }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(22px);
+      transition: opacity 0.65s ease, transform 0.65s ease;
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    @media (max-width: 980px) {
+      .nav {
+        min-height: 66px;
+      }
+
+      .nav-links {
+        display: none;
+      }
+
+      .hero {
+        background: #fff;
+      }
+
+      .hero-inner,
+      .process-layout,
+      .contact-inner {
+        grid-template-columns: 1fr;
+      }
+
+      .review {
+        flex-basis: 72%;
+      }
+
+      .review-arrows {
+        inset: 0 -10px auto;
+      }
+
+      .hero-inner {
+        min-height: auto;
+        padding-top: 54px;
+      }
+
+      .hero-media {
+        min-height: 420px;
+      }
+
+      .photo-main {
+        height: 420px;
+      }
+
+      .services-grid,
+      .plans {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .guarantee-band {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 640px) {
+      section {
+        padding: 68px 18px;
+      }
+
+      .nav {
+        padding: 0 18px;
+      }
+
+      .brand {
+        font-size: 18px;
+      }
+
+      .btn-nav {
+        display: none;
+      }
+
+      .hero-inner {
+        padding: 42px 18px 46px;
+        gap: 34px;
+      }
+
+      .hero h1 {
+        font-size: 40px;
+      }
+
+      .hero p {
+        font-size: 17px;
+      }
+
+      .hero-proof {
+        grid-template-columns: 1fr;
+        gap: 12px;
+      }
+
+      .photo-main,
+      .process-photo,
+      .review-photo {
+        height: auto;
+        min-height: 330px;
+      }
+
+      .hero-media {
+        min-height: 360px;
+      }
+
+      .service-note,
+      .mini-status {
+        position: static;
+        width: auto;
+        margin-top: 12px;
+      }
+
+      .section-head {
+        display: block;
+      }
+
+      .section-head p {
+        margin-top: 14px;
+      }
+
+      .services-grid,
+      .plans,
+      .form-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .review {
+        flex-basis: 92%;
+      }
+
+      .review-controls {
+        justify-content: center;
+        padding-top: 2px;
+      }
+
+      .review-arrows {
+        position: static;
+        justify-content: center;
+        gap: 14px;
+        pointer-events: auto;
+        order: 2;
+      }
+
+      .review-controls {
+        display: grid;
+        gap: 14px;
+      }
+
+      .step {
+        grid-template-columns: 44px 1fr;
+        padding: 18px;
+      }
+
+      .step-num {
+        width: 40px;
+        height: 40px;
+      }
+
+      .booking-form {
+        padding: 22px;
+      }
+
+      .footer {
+        display: block;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <nav class="nav" aria-label="主导航">
+      <a class="brand" href="#top" aria-label="悦净到家首页">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none">
+            <path d="M5 11.5 12 5l7 6.5V20H7.5v-6.2h9V20" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M9 10.6c1.6 1 4.5 1 6 0" stroke="#fff" stroke-width="2" stroke-linecap="round"/>
+          </svg>
+        </span>
+        悦净到家
+      </a>
+      <div class="nav-links">
+        <a href="#services">服务项目</a>
+        <a href="#process">预约流程</a>
+        <a href="#guarantee">保障承诺</a>
+        <a href="#pricing">价格套餐</a>
+        <a href="#contact">联系我们</a>
+      </div>
+      <a class="btn btn-nav" href="#contact">立即预约</a>
+    </nav>
+  </header>
+
+  <main id="top">
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero-inner">
+        <div class="hero-copy reveal">
+          <h1 id="hero-title">把安心的家政服务送到家</h1>
+          <p>严选阿姨、透明报价、准时上门。从日常保洁到老人陪护，悦净到家用标准化服务照顾每一个家的细节。</p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#contact">
+              立即预约
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <path d="M5 12h14m-6-6 6 6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </a>
+            <a class="btn btn-secondary" href="#pricing">查看套餐</a>
+          </div>
+          <div class="hero-proof" aria-label="服务数据">
+            <div class="proof">
+              <strong>12年</strong>
+              <span>家庭服务经验</span>
+            </div>
+            <div class="proof">
+              <strong>98%</strong>
+              <span>客户好评率</span>
+            </div>
+            <div class="proof">
+              <strong>2小时</strong>
+              <span>最快响应上门</span>
+            </div>
+          </div>
+        </div>
+        <div class="hero-media reveal">
+          <div class="photo-main">
+            <img src="assets/hero-housekeeping-cn.png" alt="中国家政服务人员在明亮客厅中整理清洁">
+          </div>
+          <div class="mini-status">
+            <strong>6,800+</strong>
+            <span>家庭正在使用悦净到家服务</span>
+          </div>
+          <div class="service-note">
+            <strong>全程可追踪</strong>
+            <span>预约、派单、服务确认、售后回访，每一步都有专人跟进。</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="services" aria-labelledby="services-title">
+      <div class="section-inner">
+        <div class="section-head reveal">
+          <h2 id="services-title">覆盖家庭日常与专项护理的家政服务</h2>
+          <p>按场景匹配服务人员，服务前明确项目、时长、工具和验收标准。</p>
+        </div>
+        <div class="services-grid">
+          <article class="service-card reveal">
+            <div class="service-img">
+              <img src="https://images.unsplash.com/photo-1527515637462-cff94eecc1ac?auto=format&fit=crop&w=800&q=80" alt="家庭深度保洁">
+            </div>
+            <div class="service-body">
+              <h3>家庭保洁</h3>
+              <p>日常清洁、开荒保洁、厨房油污、卫生间精细清洁。</p>
+            </div>
+          </article>
+          <article class="service-card reveal">
+            <div class="service-img">
+              <img src="https://images.unsplash.com/photo-1556911220-bff31c812dba?auto=format&fit=crop&w=800&q=80" alt="厨房家电清洗">
+            </div>
+            <div class="service-body">
+              <h3>家电清洗</h3>
+              <p>油烟机、空调、冰箱、洗衣机拆洗消毒，工具独立包装。</p>
+            </div>
+          </article>
+          <article class="service-card reveal">
+            <div class="service-img">
+              <img src="https://images.unsplash.com/photo-1542385151-efd9000785a0?auto=format&fit=crop&w=800&q=80" alt="育儿嫂陪伴孩子">
+            </div>
+            <div class="service-body">
+              <h3>月嫂育儿</h3>
+              <p>新生儿护理、产后照护、辅食安排，经验背景可核验。</p>
+            </div>
+          </article>
+          <article class="service-card reveal">
+            <div class="service-img">
+              <img src="assets/elder-care.png" alt="老人居家陪护">
+            </div>
+            <div class="service-body">
+              <h3>老人陪护</h3>
+              <p>日间陪伴、助餐助洁、康复提醒，为长辈提供稳定照看。</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="process" id="process" aria-labelledby="process-title">
+      <div class="section-inner process-layout">
+        <div class="process-photo reveal">
+          <img src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1000&q=82" alt="整洁明亮的家庭空间">
+        </div>
+        <div>
+          <div class="section-head reveal">
+            <div>
+              <h2 id="process-title">四步完成预约，上门前心里有数</h2>
+            </div>
+          </div>
+          <div class="steps">
+            <article class="step reveal">
+              <div class="step-num">01</div>
+              <div>
+                <h3>提交需求</h3>
+                <p>选择服务类型、房屋面积、期望时间和特殊说明。</p>
+              </div>
+            </article>
+            <article class="step reveal">
+              <div class="step-num">02</div>
+              <div>
+                <h3>专员确认</h3>
+                <p>客服核对服务范围与报价，避免到场后临时加价。</p>
+              </div>
+            </article>
+            <article class="step reveal">
+              <div class="step-num">03</div>
+              <div>
+                <h3>阿姨上门</h3>
+                <p>服务人员带齐工具，按标准流程施工并同步进度。</p>
+              </div>
+            </article>
+            <article class="step reveal">
+              <div class="step-num">04</div>
+              <div>
+                <h3>验收回访</h3>
+                <p>当场验收，不满意可申请返工，服务后还有回访记录。</p>
+              </div>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="guarantee" aria-labelledby="guarantee-title">
+      <div class="section-inner">
+        <div class="section-head reveal">
+          <h2 id="guarantee-title">把信任做进每一次上门</h2>
+          <p>人员筛选、工具卫生、售后保障都有明确制度，不靠口头承诺。</p>
+        </div>
+        <div class="guarantee-band">
+          <article class="guarantee reveal">
+            <div class="icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none">
+                <path d="M12 3 5 6v5c0 4.5 3 8.2 7 10 4-1.8 7-5.5 7-10V6l-7-3Z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
+                <path d="m9 12 2 2 4-5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </div>
+            <h3>身份与技能核验</h3>
+            <p>上岗前完成身份、健康、背景和技能评估，服务档案可追踪。</p>
+          </article>
+          <article class="guarantee reveal">
+            <div class="icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none">
+                <path d="M7 4h10v6a5 5 0 0 1-10 0V4Z" stroke="currentColor" stroke-width="2"/>
+                <path d="M9 20h6M12 15v5M8 8h8" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+              </svg>
+            </div>
+            <h3>工具分区消毒</h3>
+            <p>厨房、卫生间、客厅工具分色使用，减少交叉污染。</p>
+          </article>
+          <article class="guarantee reveal">
+            <div class="icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none">
+                <path d="M4 6h16v11H8l-4 4V6Z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
+                <path d="M8 10h8M8 14h5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+              </svg>
+            </div>
+            <h3>售后无忧响应</h3>
+            <p>服务完成后48小时内可反馈问题，专员协助复核和安排返工。</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="reviews" aria-labelledby="reviews-title">
+      <div class="section-inner review-layout">
+        <div class="review-stack">
+          <div class="section-head reveal">
+            <div>
+              <h2 id="reviews-title">真实家庭的使用反馈</h2>
+            </div>
+          </div>
+          <div class="review-carousel reveal" aria-label="客户评价轮播">
+            <div class="review-viewport">
+              <div class="review-track" tabindex="0">
+                <article class="review">
+                  <div class="review-top">
+                    <h3>陈女士 · 三口之家</h3>
+                    <span class="stars" aria-label="五星评价">★★★★★</span>
+                  </div>
+                  <p>厨房重油污清得很细，阿姨会先确认重点区域，结束后客服还打电话回访。</p>
+                </article>
+                <article class="review">
+                  <div class="review-top">
+                    <h3>周先生 · 双职工家庭</h3>
+                    <span class="stars" aria-label="五星评价">★★★★★</span>
+                  </div>
+                  <p>每周固定保洁很省心，时间稳定，报价也清楚，家里老人也能放心开门。</p>
+                </article>
+                <article class="review">
+                  <div class="review-top">
+                    <h3>林女士 · 独居长辈</h3>
+                    <span class="stars" aria-label="五星评价">★★★★★</span>
+                  </div>
+                  <p>老人陪护阿姨很耐心，会提醒吃药和散步，服务记录也会及时同步给家属。</p>
+                </article>
+                <article class="review">
+                  <div class="review-top">
+                    <h3>许先生 · 新房入住</h3>
+                    <span class="stars" aria-label="五星评价">★★★★★</span>
+                  </div>
+                  <p>开荒保洁做得比预期细，玻璃、柜体和地面都处理得很干净，入住轻松很多。</p>
+                </article>
+              </div>
+            </div>
+            <div class="review-controls" aria-label="评价轮播控制">
+              <div class="review-dots" aria-label="评价分页"></div>
+              <div class="review-arrows">
+                <button class="review-arrow" type="button" data-review-prev aria-label="上一条评价">
+                  <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                    <path d="M15 18 9 12l6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                  </svg>
+                </button>
+                <button class="review-arrow" type="button" data-review-next aria-label="下一条评价">
+                  <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                    <path d="m9 6 6 6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                  </svg>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="review-photo reveal">
+          <img src="https://images.unsplash.com/photo-1560448204-e02f11c3d0e2?auto=format&fit=crop&w=1000&q=82" alt="干净温暖的客厅">
+        </div>
+      </div>
+    </section>
+
+    <section id="pricing" aria-labelledby="pricing-title">
+      <div class="section-inner">
+        <div class="section-head reveal">
+          <h2 id="pricing-title">价格套餐清晰透明</h2>
+          <p>按需选择单次、周期或专项服务，复杂情况可先上门评估。</p>
+        </div>
+        <div class="plans">
+          <article class="plan reveal">
+            <h3>单次保洁</h3>
+            <p>适合临时清洁、搬家前后、节前整理。</p>
+            <div class="price">¥168 <small>起</small></div>
+            <ul>
+              <li>2小时标准清洁</li>
+              <li>厨房与卫生间重点处理</li>
+              <li>服务完成现场验收</li>
+            </ul>
+            <a class="btn btn-secondary" href="#contact">预约咨询</a>
+          </article>
+          <article class="plan featured reveal">
+            <h3>月度无忧</h3>
+            <p>适合固定家庭维护，每周上门一次。</p>
+            <div class="price">¥599 <small>/月起</small></div>
+            <ul>
+              <li>每月4次标准保洁</li>
+              <li>固定服务人员优先安排</li>
+              <li>专属客服跟进体验</li>
+            </ul>
+            <a class="btn btn-primary" href="#contact">立即预约</a>
+          </article>
+          <article class="plan reveal">
+            <h3>专项护理</h3>
+            <p>适合家电清洗、老人陪护、月嫂育儿。</p>
+            <div class="price">面议</div>
+            <ul>
+              <li>按家庭情况匹配人员</li>
+              <li>服务方案与报价先确认</li>
+              <li>长期服务可试用更换</li>
+            </ul>
+            <a class="btn btn-secondary" href="#contact">获取方案</a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="contact" id="contact" aria-labelledby="contact-title">
+      <div class="contact-inner">
+        <div class="reveal">
+          <h2 id="contact-title">告诉我们你的家庭服务需求</h2>
+          <p>留下联系方式后，服务顾问会在工作时间尽快联系你，确认服务范围、可预约时间和详细报价。</p>
+          <div class="contact-list">
+            <span>客服电话：400-880-6618</span>
+            <span>服务时间：08:00 - 21:00</span>
+            <span>覆盖城市：上海、杭州、苏州、南京</span>
+          </div>
+        </div>
+        <form class="booking-form reveal">
+          <div class="form-grid">
+            <label>
+              姓名
+              <input type="text" name="name" placeholder="请输入称呼">
+            </label>
+            <label>
+              手机号
+              <input type="tel" name="phone" placeholder="用于确认预约">
+            </label>
+            <label>
+              服务类型
+              <select name="service">
+                <option>家庭保洁</option>
+                <option>家电清洗</option>
+                <option>月嫂育儿</option>
+                <option>老人陪护</option>
+              </select>
+            </label>
+            <label>
+              预约时间
+              <input type="date" name="date">
+            </label>
+            <label class="form-full">
+              服务地址
+              <input type="text" name="address" placeholder="请输入小区或街道">
+            </label>
+            <label class="form-full">
+              需求说明
+              <textarea name="message" placeholder="例如：两室一厅，重点清洁厨房和卫生间"></textarea>
+            </label>
+          </div>
+          <button class="btn btn-primary form-full" type="submit">提交预约</button>
+          <p class="form-note">提交后不会立即产生费用，顾问确认方案后再安排上门。</p>
+        </form>
+      </div>
+      <footer class="footer">
+        <span>© 2026 悦净到家家政服务</span>
+        <span>标准化服务 · 明码报价 · 售后回访</span>
+      </footer>
+    </section>
+  </main>
+
+  <script>
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.14 });
+
+    document.querySelectorAll('.reveal').forEach((item) => observer.observe(item));
+
+    const reviewTrack = document.querySelector('.review-track');
+    const reviewCards = Array.from(document.querySelectorAll('.review-track .review'));
+    const reviewDots = document.querySelector('.review-dots');
+    const prevReview = document.querySelector('[data-review-prev]');
+    const nextReview = document.querySelector('[data-review-next]');
+
+    if (reviewTrack && reviewCards.length && reviewDots) {
+      const originalCards = [...reviewCards];
+      const prependClones = document.createDocumentFragment();
+      const appendClones = document.createDocumentFragment();
+      originalCards.forEach((card) => {
+        const startClone = card.cloneNode(true);
+        const endClone = card.cloneNode(true);
+        startClone.setAttribute('aria-hidden', 'true');
+        endClone.setAttribute('aria-hidden', 'true');
+        prependClones.appendChild(startClone);
+        appendClones.appendChild(endClone);
+      });
+      reviewTrack.insertBefore(prependClones, reviewTrack.firstChild);
+      reviewTrack.appendChild(appendClones);
+
+      let allReviewCards = Array.from(reviewTrack.querySelectorAll('.review'));
+      let currentReviewIndex = originalCards.length;
+      let cardStep = 0;
+      let dragStartX = 0;
+      let dragDeltaX = 0;
+      let isDraggingReview = false;
+
+      originalCards.forEach((_, index) => {
+        const dot = document.createElement('button');
+        dot.className = 'review-dot';
+        dot.type = 'button';
+        dot.setAttribute('aria-label', `查看第 ${index + 1} 条评价`);
+        dot.addEventListener('click', () => {
+          goToReview(originalCards.length + index);
+        });
+        reviewDots.appendChild(dot);
+      });
+
+      const dots = Array.from(reviewDots.querySelectorAll('.review-dot'));
+
+      const getRealReviewIndex = () => {
+        return ((currentReviewIndex - originalCards.length) % originalCards.length + originalCards.length) % originalCards.length;
+      };
+
+      const updateReviewState = () => {
+        const realIndex = getRealReviewIndex();
+        dots.forEach((dot, index) => dot.classList.toggle('active', index === realIndex));
+        allReviewCards.forEach((card, index) => {
+          const isActive = index === currentReviewIndex;
+          card.classList.toggle('is-active', isActive);
+        });
+      };
+
+      const measureReviewCarousel = () => {
+        allReviewCards = Array.from(reviewTrack.querySelectorAll('.review'));
+        const firstCard = allReviewCards[0];
+        const gap = parseFloat(getComputedStyle(reviewTrack).columnGap || getComputedStyle(reviewTrack).gap) || 16;
+        cardStep = firstCard.getBoundingClientRect().width + gap;
+      };
+
+      const setReviewPosition = (animate = true) => {
+        reviewTrack.style.transition = animate ? '' : 'none';
+        reviewTrack.style.transform = `translate3d(${-currentReviewIndex * cardStep + dragDeltaX}px, 0, 0)`;
+        updateReviewState();
+        if (!animate) {
+          reviewTrack.offsetHeight;
+          reviewTrack.style.transition = '';
+        }
+      };
+
+      const normalizeLoopPosition = () => {
+        if (currentReviewIndex >= originalCards.length * 2) {
+          currentReviewIndex -= originalCards.length;
+          setReviewPosition(false);
+        }
+        if (currentReviewIndex < originalCards.length) {
+          currentReviewIndex += originalCards.length;
+          setReviewPosition(false);
+        }
+      };
+
+      const goToReview = (index) => {
+        currentReviewIndex = index;
+        dragDeltaX = 0;
+        setReviewPosition(true);
+      };
+
+      const moveReview = (direction) => goToReview(currentReviewIndex + direction);
+
+      prevReview.addEventListener('click', () => moveReview(-1));
+      nextReview.addEventListener('click', () => moveReview(1));
+      reviewTrack.addEventListener('transitionend', normalizeLoopPosition);
+      reviewTrack.addEventListener('pointerdown', (event) => {
+        isDraggingReview = true;
+        dragStartX = event.clientX;
+        dragDeltaX = 0;
+        reviewTrack.setPointerCapture(event.pointerId);
+        reviewTrack.style.transition = 'none';
+      });
+      reviewTrack.addEventListener('pointermove', (event) => {
+        if (!isDraggingReview) return;
+        dragDeltaX = event.clientX - dragStartX;
+        setReviewPosition(false);
+      });
+      reviewTrack.addEventListener('pointerup', () => {
+        if (!isDraggingReview) return;
+        isDraggingReview = false;
+        const direction = Math.abs(dragDeltaX) > 50 ? (dragDeltaX < 0 ? 1 : -1) : 0;
+        dragDeltaX = 0;
+        goToReview(currentReviewIndex + direction);
+      });
+      reviewTrack.addEventListener('pointercancel', () => {
+        isDraggingReview = false;
+        dragDeltaX = 0;
+        setReviewPosition(true);
+      });
+      window.addEventListener('resize', () => {
+        measureReviewCarousel();
+        setReviewPosition(false);
+      });
+      measureReviewCarousel();
+      setReviewPosition(false);
+    }
+
+    const dateInput = document.querySelector('input[name="date"]');
+    if (dateInput) {
+      const tomorrow = new Date();
+      tomorrow.setDate(tomorrow.getDate() + 1);
+      const year = tomorrow.getFullYear();
+      const month = String(tomorrow.getMonth() + 1).padStart(2, '0');
+      const day = String(tomorrow.getDate()).padStart(2, '0');
+      dateInput.value = `${year}-${month}-${day}`;
+    }
+
+    document.querySelector('.booking-form').addEventListener('submit', (event) => {
+      event.preventDefault();
+      const button = event.currentTarget.querySelector('button');
+      button.textContent = '已提交，顾问将联系您';
+      button.disabled = true;
+      button.style.background = '#0a8f7a';
+    });
+  </script>
+</body>
+</html>
