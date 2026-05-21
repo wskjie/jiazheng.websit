@@ -12,6 +12,7 @@ export function ReviewsCarousel() {
   const [cardStep, setCardStep] = useState(0);
   const [dragDelta, setDragDelta] = useState(0);
   const [isDragging, setIsDragging] = useState(false);
+  const [isPaused, setIsPaused] = useState(false);
   const [isLoopResetting, setIsLoopResetting] = useState(false);
   const renderedReviews = useMemo(() => [...reviews, ...reviews, ...reviews], []);
 
@@ -32,6 +33,17 @@ export function ReviewsCarousel() {
     window.addEventListener("resize", measureCards);
     return () => window.removeEventListener("resize", measureCards);
   }, [measureCards]);
+
+  useEffect(() => {
+    if (isPaused || isDragging) return undefined;
+
+    const id = window.setInterval(() => {
+      setDragDelta(0);
+      setCurrentIndex((index) => index + 1);
+    }, 4200);
+
+    return () => window.clearInterval(id);
+  }, [isDragging, isPaused]);
 
   useEffect(() => {
     if (currentIndex >= reviews.length * 2) {
@@ -85,7 +97,14 @@ export function ReviewsCarousel() {
   };
 
   return (
-    <div className="rounded-lg bg-white p-4 shadow-service" aria-label="客户评价轮播">
+    <div
+      className="rounded-lg bg-white p-4 shadow-service"
+      aria-label="客户评价轮播"
+      onMouseEnter={() => setIsPaused(true)}
+      onMouseLeave={() => setIsPaused(false)}
+      onFocus={() => setIsPaused(true)}
+      onBlur={() => setIsPaused(false)}
+    >
       <div className="overflow-hidden rounded-lg bg-soft">
         <div
           ref={trackRef}
@@ -93,7 +112,7 @@ export function ReviewsCarousel() {
             "flex touch-pan-y gap-4 py-4",
             isDragging || isLoopResetting
               ? "cursor-grabbing transition-none"
-              : "cursor-grab transition-transform duration-300 ease-out"
+              : "cursor-grab transition-transform duration-500 ease-out"
           )}
           style={{ transform: `translate3d(${-currentIndex * cardStep + dragDelta}px, 0, 0)` }}
           tabIndex={0}
@@ -110,15 +129,24 @@ export function ReviewsCarousel() {
               data-review-card
               aria-hidden={index < reviews.length || index >= reviews.length * 2}
               className={cn(
-                "min-w-[calc(100%-32px)] rounded-lg bg-white p-7 shadow-soft transition duration-200",
-                index === currentIndex ? "scale-100 opacity-100" : "scale-[0.98] opacity-75"
+                "min-w-[calc(100%-32px)] rounded-lg bg-white p-7 shadow-soft transition duration-500 max-sm:p-6",
+                index === currentIndex
+                  ? "translate-y-0 scale-100 opacity-100"
+                  : "translate-y-1 scale-[0.98] opacity-70"
               )}
               key={`${review.name}-${index}`}
             >
               <div className="flex items-start justify-between gap-4 max-sm:flex-col max-sm:gap-2">
-                <h3 className="m-0 text-[19px] font-extrabold text-text">{review.name}</h3>
+                <div>
+                  <h3 className="m-0 text-[19px] font-extrabold text-text">{review.name}</h3>
+                  <div className="mt-2 flex flex-wrap items-center gap-2 text-sm font-bold text-teal-dark">
+                    <span className="rounded-full bg-teal/10 px-3 py-1">{review.service}</span>
+                    <span className="text-muted">{review.location}</span>
+                    <span className="text-muted">{review.date}</span>
+                  </div>
+                </div>
                 <span
-                  className="inline-flex items-center gap-1 rounded-full bg-[#fff7dd] px-3 py-1.5 text-yellow shadow-[0_8px_18px_rgba(255,209,102,0.22)]"
+                  className="shrink-0 inline-flex items-center gap-1 rounded-full bg-[#fff7dd] px-3 py-1.5 text-yellow shadow-[0_8px_18px_rgba(255,209,102,0.22)]"
                   aria-label="五星评价"
                 >
                   {Array.from({ length: 5 }).map((_, starIndex) => (
@@ -138,6 +166,15 @@ export function ReviewsCarousel() {
             </article>
           ))}
         </div>
+      </div>
+      <div className="mt-3 h-1 overflow-hidden rounded-full bg-line" aria-hidden="true">
+        <div
+          className={cn(
+            "h-full rounded-full bg-coral transition-[width] duration-500",
+            isPaused || isDragging ? "opacity-50" : "opacity-100"
+          )}
+          style={{ width: `${((realIndex + 1) / reviews.length) * 100}%` }}
+        />
       </div>
       <div className="mt-4 flex items-center justify-between gap-4">
         <div className="flex gap-2" aria-label="评价分页">
